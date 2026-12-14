@@ -4,6 +4,15 @@ Praktikum Pemrograman Web — **Modul 9**. Website portofolio pribadi (Tugas Ter
 Bab 3) yang menggabungkan komponen shadcn/ui dengan efek visual ala Aceternity UI,
 ikon Lucide React, dan animasi Motion, di atas Next.js 16 + Tailwind CSS.
 
+## Deployment (Modul 10 — Vercel)
+
+- **Live deployment:** https://web-modern-ui-gamma.vercel.app
+- **Repositori GitHub:** https://github.com/sapaat06/web-modern-ui
+- Project Vercel terhubung ke repositori GitHub tersebut, sehingga setiap `push` ke
+  branch `main` otomatis memicu build production baru di Vercel (Git-driven CI/CD).
+- Environment variable yang dipakai: `NEXT_PUBLIC_APP_NAME` (diatur di Vercel —
+  lihat `.env.example`; berkas `.env*` sudah masuk `.gitignore`).
+
 ## Library yang dipakai
 
 | Library | Peran | Di mana |
