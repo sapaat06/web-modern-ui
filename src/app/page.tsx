@@ -14,58 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { AnimatedCard } from "@/components/aceternity/AnimatedCard";
-import {
-  Code2,
-  Cpu,
-  Database,
-  ExternalLink,
-  FolderGit2,
-  Layers,
-  Mail,
-  MapPin,
-  Rocket,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
-
-const projects = [
-  {
-    title: "Sistem Informasi Akademik",
-    desc: "Aplikasi pengelolaan data mahasiswa dan jadwal kuliah berbasis Next.js 16 & MySQL.",
-    tech: ["Next.js 16", "Prisma", "MySQL"],
-    icon: Layers,
-  },
-  {
-    title: "AI Code Review Assistant",
-    desc: "Otomatisasi peninjauan pull request GitHub menggunakan model bahasa modern.",
-    tech: ["TypeScript", "Tailwind", "API"],
-    icon: Cpu,
-  },
-  {
-    title: "Portal UMKM & Katalog Digital",
-    desc: "Website etalase produk lokal responsif dengan desain antarmuka modern.",
-    tech: ["shadcn/ui", "Motion", "Lucide"],
-    icon: Code2,
-  },
-  {
-    title: "Katalog Wisata & Kuliner Daerah",
-    desc: "Katalog destinasi dan kuliner lokal dengan pencarian, filter kategori, dan kartu interaktif.",
-    tech: ["Next.js 16", "shadcn/ui", "Tailwind"],
-    icon: MapPin,
-  },
-  {
-    title: "Dashboard Data Praktikum",
-    desc: "Panel ringkasan nilai dan progres praktikum dengan tabel, badge status, dan grafik sederhana.",
-    tech: ["TypeScript", "Card", "Badge"],
-    icon: Database,
-  },
-  {
-    title: "Landing Page Produk Digital",
-    desc: "Halaman promosi produk dengan hero spotlight, tombol ajakan, dan animasi saat kartu di-hover.",
-    tech: ["Aceternity", "Motion", "Lucide"],
-    icon: Rocket,
-  },
-];
+import { SiteHeader } from "@/components/site-header";
+import { projects } from "@/lib/projects";
+import { site } from "@/lib/site";
+import Link from "next/link";
+import { Code2, ExternalLink, Mail, Smartphone, Sparkles } from "lucide-react";
 
 const skillGroups = [
   {
@@ -101,35 +54,7 @@ export default function HomePage() {
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#38bdf8" />
 
       {/* Navbar */}
-      <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-lg tracking-tight">
-            <span>
-              DevPortfolio<span className="text-sky-400">.ui</span>
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center gap-6 text-sm text-slate-400">
-            <a href="#proyek" className="hover:text-slate-100 transition-colors">
-              Proyek
-            </a>
-            <a href="#keahlian" className="hover:text-slate-100 transition-colors">
-              Keahlian
-            </a>
-            <a href="#kontak" className="hover:text-slate-100 transition-colors">
-              Kontak
-            </a>
-          </nav>
-          <Button
-            variant="outline"
-            size="sm"
-            className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
-            render={<a href="https://github.com" target="_blank" rel="noreferrer" />}
-          >
-            <FolderGit2 className="w-4 h-4 mr-2" />
-            GitHub Profil
-          </Button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="relative z-10 max-w-5xl mx-auto px-6 py-20 space-y-24">
         {/* Hero Section */}
@@ -191,7 +116,14 @@ export default function HomePage() {
                       <div className="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-3">
                         <IconComponent className="w-5 h-5 text-sky-400" />
                       </div>
-                      <CardTitle className="text-lg">{item.title}</CardTitle>
+                      <CardTitle className="text-lg">
+                        <Link
+                          href={`/proyek/${item.slug}`}
+                          className="hover:text-sky-300 transition-colors"
+                        >
+                          {item.title}
+                        </Link>
+                      </CardTitle>
                       <CardDescription className="text-slate-400 text-sm">
                         {item.desc}
                       </CardDescription>
@@ -214,6 +146,8 @@ export default function HomePage() {
                         variant="ghost"
                         size="sm"
                         className="w-full justify-between text-sky-400 hover:text-sky-300 hover:bg-slate-800/60"
+                        nativeButton={false}
+                        render={<Link href={`/proyek/${item.slug}`} />}
                       >
                         Detail Proyek
                         <ExternalLink className="w-4 h-4" />
@@ -286,10 +220,11 @@ export default function HomePage() {
             <CardFooter className="justify-center border-t-0 bg-transparent">
               <Button
                 className="bg-sky-500 hover:bg-sky-600 text-slate-950 font-semibold"
-                render={<a href="mailto:halo@devportfolio.ui" />}
+                nativeButton={false}
+                render={<a href={`mailto:${site.email}`} />}
               >
                 <Mail className="w-4 h-4 mr-2" />
-                halo@devportfolio.ui
+                {site.email}
               </Button>
             </CardFooter>
           </Card>
